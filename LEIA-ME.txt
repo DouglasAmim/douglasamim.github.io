@@ -1,0 +1,45 @@
+FEIRA DE EMPREENDEDORISMO - VERSÃO COM CADASTRO PÚBLICO
+
+O site mantém o visual original e agora usa Supabase para armazenar os negócios e as fotos. Qualquer visitante pode enviar um empreendimento; o cadastro é publicado automaticamente.
+
+ARQUIVOS
+- index.html: página do catálogo e formulário.
+- app.js: lógica de listagem, filtros, envio de cadastro e upload da foto.
+- config.js: URL e chave pública (anon) do Supabase. Você precisa preencher este arquivo.
+- supabase-setup.sql: cria tabela, permissões e bucket de fotos. Execute uma vez no Supabase.
+- data.js: cópia do cadastro manual anterior; não é usado pela nova versão.
+- fotos/: coloque aqui as fotos locais dos dois cadastros iniciais, se quiser mantê-las.
+
+CONFIGURAÇÃO DO SUPABASE (gratuito, sujeito aos limites do plano)
+1. Acesse https://supabase.com/ e crie uma conta/projeto.
+2. No projeto, abra SQL Editor > New query.
+3. Abra o arquivo supabase-setup.sql, copie todo o conteúdo, cole no SQL Editor e clique em Run.
+4. No Supabase, abra Project Settings > API (ou Data API / API Keys, conforme a interface).
+5. Copie a Project URL e a chave publishable/anon (a chave pública, nunca service_role ou secret).
+6. Abra config.js e substitua os dois textos COLE_AQUI pelos valores copiados. Mantenha as aspas.
+
+PUBLICAÇÃO NO GITHUB PAGES
+1. Envie para a raiz do repositório GitHub os arquivos index.html, app.js e config.js.
+2. Envie também a pasta fotos/ se for usar as fotos locais foto1.jpg e foto2.jpg nos cadastros iniciais.
+3. O arquivo data.js pode ficar no repositório, mas não é utilizado pela nova versão.
+4. No GitHub, abra Settings > Pages, escolha Deploy from a branch, selecione a branch (geralmente main) e a pasta /(root), e salve.
+5. Aguarde a publicação e abra o endereço https://SEU-USUARIO.github.io/SEU-REPOSITORIO/.
+
+FOTOS DOS NOVOS CADASTROS
+- A pessoa escolhe uma imagem no formulário.
+- São aceitos JPG, PNG e WebP, até 5 MB.
+- A imagem é enviada diretamente para o Storage do Supabase; não precisa entrar no GitHub.
+
+CADASTROS INICIAIS
+O SQL inclui Preguinho Motopeça e Casa Chico das Abelhas. Ele aponta para fotos/foto1.jpg e fotos/foto2.jpg, respectivamente. Coloque os arquivos com esses nomes na pasta fotos/ do repositório. Se ainda não tiver as imagens, o cartão aparece sem foto até que os arquivos sejam adicionados.
+
+IMPORTANTE SOBRE PUBLICAÇÃO AUTOMÁTICA E SEGURANÇA
+- O formulário é público e os cadastros são publicados sem aprovação. Isso também permite envios indevidos, duplicados ou spam.
+- As políticas permitem leitura pública, inserção de registros e envio de imagens. Não permitem que visitantes editem ou apaguem registros existentes.
+- O campo de chave no config.js deve conter somente a chave pública publishable/anon. Nunca exponha a chave service_role/secret no GitHub.
+- O site não tem painel para moderar ou excluir registros. Para corrigir/excluir, use o Table Editor do Supabase com uma conta administrativa.
+- Para reduzir spam de forma mais forte, será necessário acrescentar CAPTCHA/Turnstile e/ou uma função de servidor com limitação de envios. O campo oculto incluído é apenas uma barreira básica.
+- Publique telefone e fotos somente com autorização do empreendedor. Informe às pessoas que os dados e imagens serão exibidos publicamente.
+
+TESTE
+Depois de configurar e publicar, abra o site, envie um cadastro de teste com uma foto pequena e confirme se ele aparece na listagem e no Supabase > Table Editor > empreendimentos.
